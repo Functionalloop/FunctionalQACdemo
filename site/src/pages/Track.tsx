@@ -68,7 +68,7 @@ export function TrackLookup() {
   };
 
   return (
-    <section className="dark grain relative min-h-[calc(100vh-72px)] overflow-hidden bg-ink">
+    <section className="dark grain relative min-h-[calc(100svh-64px)] md:min-h-[calc(100svh-72px)] overflow-hidden bg-ink">
       <FadedImage src="/images/hero-xuv.jpg" position="50% 40%" opacity={0.3} mask="linear-gradient(to bottom, black 0%, transparent 75%)" className="h-[720px]" />
       <div className="relative mx-auto max-w-[860px] px-5 pb-28 pt-16 text-center md:px-8 md:pt-24">
         <h1 className="display text-[clamp(60px,9vw,136px)] text-white">
@@ -187,7 +187,7 @@ export function TrackJob() {
       <div className="grain relative overflow-hidden border-b border-white/[0.07]">
         <div className="relative mx-auto grid grid-cols-1 max-w-[1320px] items-center gap-8 px-5 py-10 md:px-8 lg:grid-cols-[400px_minmax(0,1fr)] lg:gap-14 lg:py-14">
           <div className="relative">
-            <CarPhoto make={job.car.make} model={job.car.model} className="aspect-[16/10] w-full" rounded="rounded-xl" />
+            <CarPhoto make={job.car.make} model={job.car.model} className="aspect-[16/10] w-full" rounded="rounded-xl" sizes="(min-width: 1024px) 400px, 100vw" />
             {job.car.reg && (
               <span className="mono absolute bottom-3 left-3 z-[2] rounded-sm border border-white/15 bg-ink/80 px-2.5 py-1 text-[12px] tracking-[0.08em] text-white backdrop-blur">
                 {job.car.reg}

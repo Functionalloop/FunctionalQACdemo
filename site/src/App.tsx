@@ -1,11 +1,16 @@
+import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { SiteLayout } from './components/Layout';
-import { Book, BookConfirmed } from './pages/Book';
-import { Credits } from './pages/Credits';
 import { Home } from './pages/Home';
-import { NotFound } from './pages/NotFound';
-import { TrackJob, TrackLookup } from './pages/Track';
-import { Workshop } from './pages/Workshop';
+
+// Only the home page ships in the first download; the other pages load when visited.
+const Book = lazy(() => import('./pages/Book').then((m) => ({ default: m.Book })));
+const BookConfirmed = lazy(() => import('./pages/Book').then((m) => ({ default: m.BookConfirmed })));
+const TrackLookup = lazy(() => import('./pages/Track').then((m) => ({ default: m.TrackLookup })));
+const TrackJob = lazy(() => import('./pages/Track').then((m) => ({ default: m.TrackJob })));
+const Credits = lazy(() => import('./pages/Credits').then((m) => ({ default: m.Credits })));
+const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })));
+const Workshop = lazy(() => import('./pages/Workshop').then((m) => ({ default: m.Workshop })));
 
 export function App() {
   return (
@@ -20,7 +25,14 @@ export function App() {
         <Route path="*" element={<NotFound />} />
       </Route>
       {/* Staff-side screen: no customer nav or footer */}
-      <Route path="workshop" element={<Workshop />} />
+      <Route
+        path="workshop"
+        element={
+          <Suspense fallback={<div className="min-h-svh bg-ink" />}>
+            <Workshop />
+          </Suspense>
+        }
+      />
     </Routes>
   );
 }

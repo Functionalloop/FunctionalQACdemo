@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { CREDITS } from '../data/credits';
+import { responsive } from '../lib/img';
 
 export function Credits() {
   useEffect(() => {
@@ -19,7 +20,7 @@ export function Credits() {
         <ul className="mt-12 divide-y divide-ink/10 border-y border-ink/10">
           {CREDITS.map((c) => (
             <li key={c.file + c.use} className="grid grid-cols-1 items-center gap-4 py-5 sm:grid-cols-[128px_minmax(0,1fr)]">
-              <img src={c.file} alt="" loading="lazy" className="h-20 w-32 rounded-md object-cover" />
+              <img {...responsive(c.file)} sizes="128px" alt="" loading="lazy" decoding="async" className="h-20 w-32 rounded-md object-cover" />
               <div className="min-w-0">
                 <div className="text-[13px] text-ink/50">{c.use}</div>
                 <a href={c.url} target="_blank" rel="noreferrer" className="mt-1 block truncate font-semibold hover:underline">

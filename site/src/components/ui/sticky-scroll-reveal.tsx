@@ -48,10 +48,10 @@ export function StickyScroll({
           <div
             key={item.key}
             data-active={active === i}
-            className="group flex flex-col justify-center py-8 lg:min-h-[34vh] lg:py-3"
+            className="group flex flex-col justify-center py-6 md:py-8 lg:min-h-[34vh] lg:py-3"
           >
             {item.body}
-            <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-xl lg:hidden">
+            <div className="relative mt-6 aspect-[4/3] overflow-hidden rounded-xl md:mt-8 lg:hidden">
               {item.media}
               {blend}
               {item.overlay}

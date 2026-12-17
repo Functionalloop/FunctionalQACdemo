@@ -4,6 +4,7 @@ import { StickyScroll, type StickyItem } from '@/components/ui/sticky-scroll-rev
 import { LiveDot, SectionHeading, WhatsAppIcon } from '../components/common';
 import { STEPS } from '../data/content';
 import { cn } from '../lib/cn';
+import { responsive } from '../lib/img';
 
 // ---------------------------------------------------------------------------
 // How it works: GarageXI's numbered steps beside a sticky photo.
@@ -199,7 +200,7 @@ const WIDGETS = [BookingTicket, PickupMessage, QuoteCard, DropTracker];
 
 function StepPhoto({ i }: { i: number }) {
   const m = STEP_MEDIA[i];
-  return <img src={m.src} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: m.pos }} />;
+  return <img {...responsive(m.src)} sizes="(min-width: 1024px) 50vw, 100vw" alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: m.pos }} />;
 }
 
 /** Blend into ink, the same way the hero photo fades into the black behind its text. Fixed: it never animates. */
@@ -258,16 +259,16 @@ export function HowItWorks() {
     body: (
       <div
         className={cn(
-          'border-t border-ink/12 pt-7 transition-[background-color,color,box-shadow,transform] duration-500',
+          'border-t border-ink/12 pt-6 md:pt-7 transition-[background-color,color,box-shadow,transform] duration-500',
           'lg:flex lg:min-h-[30vh] lg:flex-col lg:justify-center lg:rounded-xl lg:border-0 lg:bg-[#f2f2f2] lg:px-10 lg:py-9',
           'lg:group-data-[active=true]:bg-ink lg:group-data-[active=true]:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)]',
         )}
       >
         <div className="display text-[22px] text-ink/40 transition-colors duration-500 lg:group-data-[active=true]:text-amber">{s.n}</div>
-        <h3 className="display mt-3 text-[44px] text-ink transition-colors duration-500 md:text-[56px] lg:text-ink/45 lg:group-data-[active=true]:text-white">
+        <h3 className="display mt-2 text-[40px] text-ink transition-colors duration-500 md:mt-3 md:text-[56px] lg:text-ink/45 lg:group-data-[active=true]:text-white">
           {s.title}
         </h3>
-        <p className="mt-4 max-w-[440px] text-[17px] leading-relaxed text-ink/65 transition-colors duration-500 lg:text-ink/40 lg:group-data-[active=true]:text-white/70">
+        <p className="mt-3 max-w-[440px] text-[16px] leading-relaxed md:mt-4 md:text-[17px] text-ink/65 transition-colors duration-500 lg:text-ink/40 lg:group-data-[active=true]:text-white/70">
           {s.body}
         </p>
       </div>

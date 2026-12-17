@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { BlurFade } from '@/components/ui/blur-fade';
 import { carPhoto } from '../data/cars';
 import { cn } from '../lib/cn';
+import { responsive } from '../lib/img';
 
 /** WhatsApp glyph (Simple Icons, CC0) for click-to-chat buttons. */
 export function WhatsAppIcon({ size = 18, className }: { size?: number; className?: string }) {
@@ -22,10 +23,13 @@ export function LiveDot({ className }: { className?: string }) {
   );
 }
 
+/** Phones fade and rise without the blur: animating a filter on every section is heavy on budget Android phones. */
+const REVEAL_BLUR = typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches ? '5px' : '0px';
+
 /** Scroll reveal: Magic UI's BlurFade, triggered once in view. */
 export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
   return (
-    <BlurFade inView inViewMargin="-60px" direction="up" offset={18} duration={0.55} delay={delay} blur="5px" className={className}>
+    <BlurFade inView inViewMargin="-60px" direction="up" offset={18} duration={0.55} delay={delay} blur={REVEAL_BLUR} className={className}>
       {children}
     </BlurFade>
   );
@@ -43,6 +47,7 @@ export function FadedImage({
   mask = 'linear-gradient(to left, black 25%, transparent 90%)',
   blend = 'luminosity',
   grayscale = true,
+  sizes = '100vw',
 }: {
   src: string;
   className?: string;
@@ -51,12 +56,17 @@ export function FadedImage({
   mask?: string;
   blend?: CSSProperties['mixBlendMode'];
   grayscale?: boolean;
+  /** How wide the photo is drawn, for picking a size from its srcSet. */
+  sizes?: string;
 }) {
   return (
     <div aria-hidden="true" className={cn('pointer-events-none absolute inset-0 overflow-hidden', className)}>
       <img
-        src={src}
+        {...responsive(src)}
+        sizes={sizes}
         alt=""
+        loading="lazy"
+        decoding="async"
         className={cn('h-full w-full object-cover', grayscale && 'grayscale')}
         style={{ objectPosition: position, opacity, mixBlendMode: blend, maskImage: mask, WebkitMaskImage: mask, maskComposite: 'intersect', WebkitMaskComposite: 'source-in' }}
       />
@@ -102,7 +112,20 @@ export function SectionHeading({
   );
 }
 
-export function CarPhoto({ make, model, className, rounded = 'rounded-lg' }: { make: string; model: string; className?: string; rounded?: string }) {
+export function CarPhoto({
+  make,
+  model,
+  className,
+  rounded = 'rounded-lg',
+  sizes = '240px',
+}: {
+  make: string;
+  model: string;
+  className?: string;
+  rounded?: string;
+  /** How wide the photo is drawn (default: a card thumbnail). */
+  sizes?: string;
+}) {
   const p = carPhoto(make, model);
   if (!p) {
     return (
@@ -113,7 +136,7 @@ export function CarPhoto({ make, model, className, rounded = 'rounded-lg' }: { m
   }
   return (
     <div className={cn('photo photo-flat', rounded, className)}>
-      <img src={p.src} alt={`${make} ${model}`} loading="lazy" style={{ objectPosition: p.pos ?? 'center' }} />
+      <img {...responsive(p.src)} sizes={sizes} alt={`${make} ${model}`} loading="lazy" decoding="async" style={{ objectPosition: p.pos ?? 'center' }} />
     </div>
   );
 }

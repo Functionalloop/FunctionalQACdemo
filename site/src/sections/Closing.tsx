@@ -26,11 +26,11 @@ function QuickBook() {
     navigate(`/book?${q.toString()}`);
   };
 
-  const field = 'h-12 rounded-md border-ink/15 bg-white px-4 text-[15px] shadow-none focus-visible:border-ink focus-visible:ring-amber/50';
+  const field = 'h-12 rounded-md border-ink/15 bg-white px-4 text-[16px] shadow-none md:text-[15px] focus-visible:border-ink focus-visible:ring-amber/50';
 
   return (
     <form onSubmit={submit} className="rounded-xl bg-white p-6 text-ink shadow-[0_30px_60px_-30px_rgba(10,10,10,0.45)] md:p-8">
-      <div className="display text-[34px]">Book a free pickup</div>
+      <div className="display text-[30px] md:text-[34px]">Book a free pickup</div>
       <p className="mt-1.5 text-[14.5px] text-ink/55">Start here. You’ll pick the car and the slot next.</p>
       <div className="mt-6 grid gap-4">
         <div className="grid gap-2">
@@ -75,12 +75,12 @@ export function FinalCta() {
         mask="linear-gradient(to left, black 30%, transparent 85%)"
         className="left-auto w-full lg:w-[70%]"
       />
-      <div className="wrap relative grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-20">
+      <div className="wrap relative grid grid-cols-1 items-center gap-10 md:gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-20">
         <Reveal>
           <h2 className="display text-[clamp(52px,7vw,112px)]">
             Ready to <span className="whitespace-nowrap">re-discover</span> <span className="whitespace-nowrap">worry-free</span> driving?
           </h2>
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="btn-row mt-10">
             <Link to="/book" className="btn btn-ink btn-lg">
               Book free pickup
             </Link>
@@ -118,8 +118,8 @@ export function Contact() {
           <h2 className="h-section text-white">
             Verna Industrial <span className="text-white/40">Estate, Goa.</span>
           </h2>
-          <dl className="mt-10 border-t border-white/12 text-[16px]">
-            <div className="grid grid-cols-[110px_1fr] gap-4 border-b border-white/12 py-4">
+          <dl className="mt-8 border-t border-white/12 text-[16px] md:mt-10">
+            <div className="grid grid-cols-[88px_1fr] gap-4 md:grid-cols-[110px_1fr] border-b border-white/12 py-4">
               <dt className="text-white/45">Address</dt>
               <dd>
                 <address className="not-italic leading-relaxed text-white/85">
@@ -129,11 +129,11 @@ export function Contact() {
                 </address>
               </dd>
             </div>
-            <div className="grid grid-cols-[110px_1fr] gap-4 border-b border-white/12 py-4">
+            <div className="grid grid-cols-[88px_1fr] gap-4 md:grid-cols-[110px_1fr] border-b border-white/12 py-4">
               <dt className="text-white/45">Hours</dt>
               <dd className="text-white/85">{SITE.hours}</dd>
             </div>
-            <div className="grid grid-cols-[110px_1fr] gap-4 border-b border-white/12 py-4">
+            <div className="grid grid-cols-[88px_1fr] gap-4 md:grid-cols-[110px_1fr] border-b border-white/12 py-4">
               <dt className="text-white/45">Phone</dt>
               <dd>
                 <a href={telHref} className="font-semibold text-white hover:text-amber">
@@ -142,7 +142,7 @@ export function Contact() {
               </dd>
             </div>
           </dl>
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="btn-row mt-10">
             <a href={SITE.directionsUrl} target="_blank" rel="noreferrer" className="btn btn-amber">
               Get directions
             </a>

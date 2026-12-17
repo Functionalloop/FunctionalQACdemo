@@ -84,19 +84,19 @@ export function Workshop() {
   const selected = jobs.find((j) => j.id === selectedId);
 
   return (
-    <div className="min-h-screen bg-ink text-white">
+    <div className="min-h-svh bg-ink text-white">
       <header className="sticky top-0 z-30 border-b border-white/[0.07] bg-ink/90 backdrop-blur-xl">
-        <div className="flex h-16 items-center gap-4 px-5 md:px-6">
+        <div className="flex h-16 items-center gap-3 px-4 sm:gap-4 md:px-6">
           <Link to="/" className="flex items-center gap-2.5" aria-label="QMC customer site">
             <Monogram size={30} />
             <span className="display text-[25px]">
               QMC<span className="text-signal">.</span>
             </span>
           </Link>
-          <span className="h-7 w-px bg-white/10" />
-          <div className="leading-tight">
-            <div className="text-[15px] font-semibold">Workshop board</div>
-            <div className="mono text-[11px] text-white/45">Verna · {longDay(new Date(now))}</div>
+          <span className="hidden h-7 w-px bg-white/10 sm:block" />
+          <div className="min-w-0 leading-tight">
+            <div className="truncate text-[15px] font-semibold">Workshop board</div>
+            <div className="mono hidden text-[11px] text-white/45 sm:block">Verna · {longDay(new Date(now))}</div>
           </div>
           <div className="ml-auto flex items-center gap-2">
             <span className="mr-3 hidden items-center gap-2 text-[13px] text-white/70 lg:flex">
@@ -105,18 +105,19 @@ export function Workshop() {
             <span className="mr-4 hidden items-center gap-2 border-l border-white/10 pl-5 text-[13px] text-white/70 lg:flex">
               <b className="font-semibold text-white">{sentToday}</b> WhatsApps sent today
             </span>
-            <Link to="/" className="btn btn-line btn-sm">
-              Customer site
+            <Link to="/" className="btn btn-line btn-sm px-3 sm:px-4">
+              <span className="sm:hidden">Site</span>
+              <span className="hidden sm:inline">Customer site</span>
             </Link>
           </div>
         </div>
       </header>
 
-      <main className="no-scrollbar overflow-x-auto">
+      <main className="no-scrollbar snap-x snap-mandatory scroll-px-4 overflow-x-auto md:snap-none">
         <LayoutGroup>
-          <div className="grid min-w-[1680px] auto-cols-[minmax(196px,1fr)] grid-flow-col gap-3 p-4 md:p-5 2xl:min-w-0">
+          <div className="grid w-max auto-cols-[82vw] grid-flow-col gap-3 p-4 md:w-auto md:min-w-[1680px] md:auto-cols-[minmax(196px,1fr)] md:p-5 2xl:min-w-0">
             {columns.map(({ def, jobs: list }) => (
-              <section key={def.id} className="flex min-h-[calc(100vh-104px)] flex-col rounded-xl border border-white/[0.06] bg-ink-2/70">
+              <section key={def.id} className="flex min-h-[calc(100svh-104px)] snap-start flex-col rounded-xl border border-white/[0.06] bg-ink-2/70">
                 <header className="px-3.5 pb-3 pt-3.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[13.5px] font-semibold">{def.short}</span>
@@ -170,7 +171,7 @@ export function Workshop() {
                 <StageTrack job={selected} />
                 <div>
                   <h3 className="display mb-3 text-[22px]">WhatsApp thread</h3>
-                  <div className="h-[520px] overflow-hidden rounded-lg border border-white/10">
+                  <div className="h-[min(520px,60svh)] overflow-hidden rounded-lg border border-white/10">
                     <WaChat messages={selected.messages} />
                   </div>
                 </div>
@@ -210,7 +211,7 @@ function JobCard({ job, now, onOpen }: { job: Job; now: number; onOpen: () => vo
     >
       <button type="button" onClick={onOpen} className="block w-full text-left">
         <div className="relative">
-          <CarPhoto make={job.car.make} model={job.car.model} className="h-[92px] w-full 2xl:h-[128px]" rounded="rounded-md" />
+          <CarPhoto make={job.car.make} model={job.car.model} className="h-[150px] w-full md:h-[92px] 2xl:h-[128px]" rounded="rounded-md" sizes="(min-width: 768px) 240px, 82vw" />
           {job.car.reg && (
             <span className="mono absolute bottom-1.5 left-1.5 z-[2] rounded-sm bg-ink/80 px-1.5 py-0.5 text-[10px] tracking-[0.06em] text-white backdrop-blur">{job.car.reg}</span>
           )}
@@ -240,7 +241,7 @@ function JobCard({ job, now, onOpen }: { job: Job; now: number; onOpen: () => vo
         <button
           type="button"
           onClick={() => jobsApi.advance(job.id)}
-          className="btn btn-amber mt-2.5 h-9 w-full gap-1.5 px-2 text-[12.5px] 2xl:h-10 2xl:text-[13.5px]"
+          className="btn btn-amber mt-2.5 h-11 w-full gap-1.5 px-2 text-[13.5px] md:h-9 md:text-[12.5px] 2xl:h-10 2xl:text-[13.5px]"
         >
           {action} <WhatsAppIcon size={13} />
         </button>

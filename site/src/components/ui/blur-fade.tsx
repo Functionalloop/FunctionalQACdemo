@@ -47,17 +47,19 @@ export function BlurFade({
   const ref = useRef(null)
   const inViewResult = useInView(ref, { once: true, margin: inViewMargin })
   const isInView = !inView || inViewResult
+  // blur="0px" leaves the filter out entirely (no filter layer at all), for cheap phones.
+  const withBlur = blur !== "0px"
   const defaultVariants: Variants = {
     hidden: {
       [direction === "left" || direction === "right" ? "x" : "y"]:
         direction === "right" || direction === "down" ? -offset : offset,
       opacity: 0,
-      filter: `blur(${blur})`,
+      ...(withBlur ? { filter: `blur(${blur})` } : {}),
     },
     visible: {
       [direction === "left" || direction === "right" ? "x" : "y"]: 0,
       opacity: 1,
-      filter: `blur(0px)`,
+      ...(withBlur ? { filter: `blur(0px)` } : {}),
     },
   }
   const combinedVariants = variant ?? defaultVariants

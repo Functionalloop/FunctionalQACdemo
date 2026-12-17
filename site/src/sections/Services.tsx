@@ -3,6 +3,7 @@ import { FadedImage, Reveal, SectionHeading, WhatsAppIcon } from '../components/
 import { ALSO_HANDLED, SERVICES, type Service } from '../data/content';
 import { StripAccordion, type StripItem } from '../components/StripAccordion';
 import { cn } from '../lib/cn';
+import { responsive } from '../lib/img';
 import { waHref } from '../lib/site';
 import type { ServiceId } from '../lib/types';
 
@@ -24,8 +25,8 @@ const PHOTO: Partial<Record<ServiceId, string>> = {
 
 function PhotoCard({ s, className, pos, big }: { s: Service; className?: string; pos?: string; big?: boolean }) {
   return (
-    <Link to={`/book?service=${s.id}`} className={cn('photo group flex min-h-[340px] flex-col justify-end rounded-xl p-6 text-white md:p-7 lg:min-h-0', className)}>
-      <img src={PHOTO[s.id]} alt="" loading="lazy" className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.04]" style={{ objectPosition: pos }} />
+    <Link to={`/book?service=${s.id}`} className={cn('photo group flex min-h-[300px] flex-col justify-end rounded-xl p-6 text-white md:min-h-[340px] md:p-7 lg:min-h-0', className)}>
+      <img {...responsive(PHOTO[s.id]!)} sizes="(min-width: 1024px) 50vw, 100vw" alt="" loading="lazy" decoding="async" className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.04]" style={{ objectPosition: pos }} />
       <div aria-hidden="true" className="absolute inset-0 z-[1] bg-gradient-to-t from-ink/90 via-ink/35 to-transparent" />
       <div className="relative z-[2]">
         <h3 className={cn('display', big ? 'text-[44px] md:text-[56px]' : 'text-[36px] md:text-[40px]')}>{s.title}</h3>
@@ -39,7 +40,7 @@ function PhotoCard({ s, className, pos, big }: { s: Service; className?: string;
 
 function TextCard({ s, className }: { s: Service; className?: string }) {
   return (
-    <Link to={`/book?service=${s.id}`} className={cn('card-paper group flex min-h-[260px] flex-col justify-end p-6 text-ink transition hover:border-ink/30 md:p-7 lg:min-h-0', className)}>
+    <Link to={`/book?service=${s.id}`} className={cn('card-paper group flex flex-col justify-end p-6 text-ink transition hover:border-ink/30 md:min-h-[260px] md:p-7 lg:min-h-0', className)}>
       <div>
         <h3 className="display text-[32px] md:text-[36px]">{s.title}</h3>
         <p className="mt-2 text-[14.5px] leading-relaxed text-ink/65">{s.blurb}</p>
@@ -83,7 +84,7 @@ export function Services() {
 
             <Link
               to="/#insurance"
-              className="dark group relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-xl bg-ink p-6 text-white md:col-span-2 md:p-7 lg:col-span-6"
+              className="dark group relative flex min-h-[230px] flex-col justify-between gap-6 overflow-hidden rounded-xl bg-ink p-6 md:min-h-[260px] text-white md:col-span-2 md:p-7 lg:col-span-6"
             >
               <span className="self-end text-[13.5px] text-white/50 underline-offset-4 group-hover:text-white group-hover:underline">How claims work</span>
               <div>
@@ -105,10 +106,11 @@ export function Services() {
 
             <Link
               to="/book?service=pickup"
-              className="group relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-xl bg-amber p-6 text-ink md:col-span-2 md:p-7 lg:col-span-8"
+              className="group relative flex min-h-[230px] flex-col justify-between gap-6 overflow-hidden rounded-xl bg-amber p-6 md:min-h-[260px] text-ink md:col-span-2 md:p-7 lg:col-span-8"
             >
               <FadedImage
                 src="/images/pickup-coast.jpg"
+                sizes="(min-width: 1024px) 45vw, 70vw"
                 position="62% 55%"
                 opacity={0.5}
                 blend="multiply"
@@ -133,7 +135,7 @@ export function Services() {
 /** Every service and what it covers, as a plain index under the bento grid. */
 function ServiceList() {
   return (
-    <div className="mt-24 md:mt-28">
+    <div className="mt-16 md:mt-28">
       <Reveal className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <h3 className="display text-[40px] leading-[0.95] md:text-[52px]">
           The full list. <span className="text-ink/35">All makes, all models.</span>
@@ -145,21 +147,21 @@ function ServiceList() {
 
       <Reveal delay={0.05} className="mt-10 grid grid-cols-1 gap-x-10 md:grid-cols-2 lg:grid-cols-3">
         {SERVICES.map((s, i) => (
-          <Link key={s.id} to={`/book?service=${s.id}`} className="group grid grid-cols-[44px_1fr] border-t border-ink/12 py-6">
+          <Link key={s.id} to={`/book?service=${s.id}`} className="group grid grid-cols-[44px_1fr] border-t border-ink/12 py-5 md:py-6">
             <span className="display pt-[3px] text-[18px] text-ink/30 transition-colors group-hover:text-amber-deep">
               {String(i + 1).padStart(2, '0')}
             </span>
             <span>
-              <span className="display block text-[26px] leading-none decoration-2 underline-offset-4 group-hover:underline">{s.title}</span>
-              <span className="mt-3 block text-[14.5px] leading-[1.75] text-ink/60">{s.covers.join(' · ')}</span>
+              <span className="display block text-[24px] leading-none decoration-2 md:text-[26px] underline-offset-4 group-hover:underline">{s.title}</span>
+              <span className="mt-2 block text-[14.5px] leading-[1.65] text-ink/60 md:mt-3 md:leading-[1.75]">{s.covers.join(' · ')}</span>
             </span>
           </Link>
         ))}
-        <div className="grid grid-cols-[44px_1fr] border-t border-ink/12 py-6">
+        <div className="grid grid-cols-[44px_1fr] border-t border-ink/12 py-5 md:py-6">
           <span className="display pt-[3px] text-[18px] text-ink/30">{String(SERVICES.length + 1).padStart(2, '0')}</span>
           <span>
             <span className="display block text-[26px] leading-none">Also handled</span>
-            <span className="mt-3 block text-[14.5px] leading-[1.75] text-ink/60">{ALSO_HANDLED.join(' · ')}</span>
+            <span className="mt-2 block text-[14.5px] leading-[1.65] text-ink/60 md:mt-3 md:leading-[1.75]">{ALSO_HANDLED.join(' · ')}</span>
           </span>
         </div>
       </Reveal>
@@ -258,7 +260,7 @@ export function Insurance() {
               Cashless claims with almost all insurance companies in Goa, and preferred by leading insurers. We register the claim and do
               the complete paperwork.
             </p>
-            <ol className="mt-10 grid grid-cols-2 gap-x-8 border-t border-white/12">
+            <ol className="mt-8 grid grid-cols-2 gap-x-6 border-t md:mt-10 md:gap-x-8 border-white/12">
               {steps.map((t, i) => (
                 <li key={t} className="border-b border-white/12 py-5">
                   <span className="display text-[20px] text-amber">0{i + 1}</span>
@@ -266,7 +268,7 @@ export function Insurance() {
                 </li>
               ))}
             </ol>
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div className="btn-row mt-10">
               <Link to="/book?service=insurance" className="btn btn-amber btn-lg">
                 Book an insurance repair
               </Link>

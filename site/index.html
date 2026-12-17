@@ -11,6 +11,19 @@
       content="Concept redesign for QMC Any Car Service, Verna, Goa: free doorstep pick-up and drop, a fair quote before any work, cashless insurance claims and a WhatsApp update at every repair stage."
     />
     <title>QMC Any Car Service · Verna, Goa (concept)</title>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      // Home page only: start the hero photo before the app's JS has run. Same candidates and sizes as Hero.tsx.
+      if (location.pathname === '/') {
+        var l = document.createElement('link');
+        l.rel = 'preload';
+        l.as = 'image';
+        l.setAttribute('fetchpriority', 'high');
+        l.setAttribute('imagesrcset', [480, 800, 1280, 1920].map(function (w) { return '/images/hero-workshop-' + w + '.webp ' + w + 'w'; }).join(', '));
+        l.setAttribute('imagesizes', '(min-width: 1024px) 64vw, 100vw');
+        document.head.appendChild(l);
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

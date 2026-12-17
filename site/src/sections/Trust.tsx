@@ -31,6 +31,7 @@ export function Why() {
           title="Quick turnaround."
           muted="No surprises."
           action={
+            <div className="hidden sm:block">
             <CircularText
               text="QMC ANY CAR SERVICE • VERNA • GOA • "
               size={150}
@@ -43,10 +44,11 @@ export function Why() {
             >
               <span className="display absolute inset-0 grid place-items-center text-[30px] text-ink">QMC</span>
             </CircularText>
+            </div>
           }
         />
 
-        <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-3 md:mt-14 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
           {WHY.map((w, i) => {
             const on = i === 1;
             const Icon = WHY_ICONS[i];
@@ -54,17 +56,17 @@ export function Why() {
               <Reveal key={w.title} delay={(i % 3) * 0.07}>
                 <article
                   className={cn(
-                    'flex h-full min-h-[240px] flex-col rounded-xl p-7 md:p-8',
+                    'flex h-full flex-col rounded-xl p-6 md:min-h-[240px] md:p-8',
                     on ? 'bg-amber text-ink' : 'border border-ink/10 bg-white/85 backdrop-blur-[2px]',
                   )}
                 >
                   <div className="flex items-start justify-between">
                     <span className={cn('display text-[22px]', on ? 'text-ink' : 'text-ink/35')}>0{i + 1}</span>
-                    <span className={cn('grid h-14 w-14 place-items-center rounded-lg', on ? 'bg-ink text-amber' : 'bg-ink/[0.06] text-ink')}>
+                    <span className={cn('grid h-12 w-12 place-items-center rounded-lg md:h-14 md:w-14', on ? 'bg-ink text-amber' : 'bg-ink/[0.06] text-ink')}>
                       <Icon size={26} strokeWidth={1.75} aria-hidden="true" />
                     </span>
                   </div>
-                  <h3 className="display mt-auto pt-8 text-[32px]">{w.title}</h3>
+                  <h3 className="display mt-auto pt-5 text-[30px] md:pt-8 md:text-[32px]">{w.title}</h3>
                   <p className={cn('mt-3 text-[15px] leading-relaxed', on ? 'text-ink/75' : 'text-ink/60')}>{w.body}</p>
                 </article>
               </Reveal>
@@ -118,7 +120,7 @@ export function Reviews() {
       <div className="wrap">
         <SectionHeading tone="dark" title="Straight from" muted="Google." />
 
-        <Reveal className="mt-12">
+        <Reveal className="mt-10 md:mt-12">
           <div className="rounded-xl border border-white/10 bg-ink-2 p-3 md:p-4">
             {/* Header card */}
             <div className="flex flex-col gap-5 rounded-lg bg-ink-3 px-5 py-5 sm:flex-row sm:items-center sm:justify-between md:px-7">
@@ -148,7 +150,7 @@ export function Reviews() {
               <CarouselContent className="-ml-3 md:-ml-4">
                 {REVIEWS.map((r) => (
                   <CarouselItem key={r.name} className="basis-full pl-3 sm:basis-1/2 md:pl-4 lg:basis-1/3">
-                    <figure className="flex h-full flex-col rounded-lg bg-ink-3 p-6 md:p-7">
+                    <figure className="flex h-full flex-col rounded-lg bg-ink-3 p-5 sm:p-6 md:p-7">
                       <blockquote className="text-[16px] leading-[1.6] text-white/85">“{r.text}”</blockquote>
                       <figcaption className="mt-auto flex items-center justify-between gap-3 border-t border-white/10 pt-5">
                         <span className="flex items-center gap-3">
@@ -170,7 +172,7 @@ export function Reviews() {
               <button type="button" aria-label="Previous reviews" onClick={() => api?.scrollPrev()} disabled={!api?.canScrollPrev()} className={cn(arrow, 'disabled:opacity-30')}>
                 <ChevronLeft size={20} />
               </button>
-              <div className="flex items-center gap-2" role="tablist" aria-label="Review pages">
+              <div className="flex items-center gap-0.5" role="tablist" aria-label="Review pages">
                 {snaps.map((_, i) => (
                   <button
                     key={i}
@@ -179,8 +181,10 @@ export function Reviews() {
                     aria-selected={i === current}
                     aria-label={`Show review page ${i + 1}`}
                     onClick={() => api?.scrollTo(i)}
-                    className={cn('h-2 rounded-full transition-all', i === current ? 'w-6 bg-amber' : 'w-2 bg-white/25 hover:bg-white/50')}
-                  />
+                    className="group/dot grid h-6 min-w-4 place-items-center"
+                  >
+                    <span className={cn('block h-2 rounded-full transition-all', i === current ? 'w-6 bg-amber' : 'w-2 bg-white/25 group-hover/dot:bg-white/50')} />
+                  </button>
                 ))}
               </div>
               <button type="button" aria-label="Next reviews" onClick={() => api?.scrollNext()} disabled={!api?.canScrollNext()} className={cn(arrow, 'disabled:opacity-30')}>
@@ -200,11 +204,11 @@ export function Reviews() {
 export function Faq() {
   return (
     <section id="faq" className="section-y bg-paper text-ink">
-      <div className="wrap grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20">
+      <div className="wrap grid grid-cols-1 gap-10 md:gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading title="Car care," muted="answered." />
           <Reveal delay={0.08}>
-            <div className="dark mt-10 rounded-xl bg-ink p-7 text-white md:p-8">
+            <div className="dark mt-8 rounded-xl bg-ink p-6 text-white md:mt-10 md:p-8">
               <div className="display text-[30px]">Still have a question?</div>
               <p className="mt-2 text-[15px] leading-relaxed text-white/60">Talk to the workshop. {SITE.hours}.</p>
               <div className="mt-6 flex flex-wrap gap-2.5">
@@ -222,7 +226,7 @@ export function Faq() {
         <Reveal delay={0.05}>
           <Accordion type="single" collapsible defaultValue="faq-0" className="flex flex-col gap-3">
             {FAQS.map((f, i) => (
-              <AccordionItem key={f.q} value={`faq-${i}`} className="rounded-lg border border-ink/10 bg-white px-6 last:border-b data-[state=open]:border-ink/25">
+              <AccordionItem key={f.q} value={`faq-${i}`} className="rounded-lg border border-ink/10 bg-white px-5 last:border-b md:px-6 data-[state=open]:border-ink/25">
                 <AccordionTrigger className="py-5 text-[17px] font-semibold leading-snug hover:no-underline md:text-[19px] [&>svg]:size-5 [&>svg]:text-ink">
                   {f.q}
                 </AccordionTrigger>

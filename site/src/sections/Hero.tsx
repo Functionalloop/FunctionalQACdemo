@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { Marquee } from '@/components/ui/marquee';
 import { NumberTicker } from '@/components/ui/number-ticker';
 import { TICKER } from '../data/content';
+import { responsive } from '../lib/img';
 import { SITE } from '../lib/site';
 
 function Line({ children, delay }: { children: ReactNode; delay: number }) {
@@ -31,12 +32,18 @@ const fade = (delay: number) => ({
 
 /** Workshop photo (Unsplash, see Credits). Framed on its right half: lifts, the red SUV and the car on the ramp. */
 const HERO_PHOTO = '/images/hero-workshop.jpg';
+/**
+ * Both copies (desktop and phone) carry the same srcSet and sizes, so the browser fetches one file even though
+ * the hidden copy's <img> still loads. index.html preloads the same candidates on the home page.
+ */
+const HERO_SIZES = '(min-width: 1024px) 64vw, 100vw';
 
 function HeroPhoto({ className, position }: { className?: string; position: string }) {
   const reduce = useReducedMotion();
   return (
     <motion.img
-      src={HERO_PHOTO}
+      {...responsive(HERO_PHOTO)}
+      sizes={HERO_SIZES}
       alt=""
       fetchPriority="high"
       initial={reduce ? false : { opacity: 0 }}
@@ -103,7 +110,7 @@ export function Hero() {
             Servicing, repairs and body work for every brand in Verna, Goa, with free pick-up &amp; drop from your door.
           </motion.p>
 
-          <motion.div {...fade(0.5)} className="mt-9 flex flex-wrap items-center gap-3">
+          <motion.div {...fade(0.5)} className="mt-9 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:items-center">
             <Link to="/book" className="btn btn-amber btn-lg">
               Book free pickup
             </Link>
@@ -112,20 +119,20 @@ export function Hero() {
             </Link>
           </motion.div>
 
-          <motion.dl {...fade(0.65)} className="mt-12 grid max-w-[600px] grid-cols-3 gap-6 border-t border-white/12 pt-7">
+          <motion.dl {...fade(0.65)} className="mt-12 grid max-w-[600px] grid-cols-3 gap-4 border-t sm:gap-6 border-white/12 pt-7">
             <a href={SITE.reviewsUrl} target="_blank" rel="noreferrer" className="group block">
               <dt className="sr-only">Google reviews</dt>
-              <dd className="display text-[34px] text-white md:text-[42px]">
+              <dd className="display text-[28px] text-white min-[400px]:text-[34px] md:text-[42px]">
                 <NumberTicker value={SITE.reviewsCount} duration={1.8} delay={0.6} className="tracking-normal text-white dark:text-white" />
               </dd>
               <dd className="mt-1 text-[13.5px] text-white/55 underline-offset-4 group-hover:text-white group-hover:underline">Google reviews</dd>
             </a>
             <div>
-              <dt className="display text-[34px] text-white md:text-[42px]">Cashless</dt>
+              <dt className="display text-[28px] text-white min-[400px]:text-[34px] md:text-[42px]">Cashless</dt>
               <dd className="mt-1 text-[13.5px] text-white/55">insurance claims</dd>
             </div>
             <div>
-              <dt className="display text-[34px] text-white md:text-[42px]">Genuine</dt>
+              <dt className="display text-[28px] text-white min-[400px]:text-[34px] md:text-[42px]">Genuine</dt>
               <dd className="mt-1 text-[13.5px] text-white/55">parts on every job</dd>
             </div>
           </motion.dl>

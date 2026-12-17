@@ -6,6 +6,7 @@
  */
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react';
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { responsive } from '@/lib/img';
 import { cn } from '@/lib/utils';
 
 export interface StripItem {
@@ -112,9 +113,11 @@ export function StripAccordion({
           >
             {/* photo */}
             <img
-              src={it.image}
+              {...responsive(it.image)}
+              sizes="(min-width: 768px) 80vw, 100vw"
               alt={on ? it.alt : ''}
               loading="lazy"
+              decoding="async"
               className={cn(
                 'absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
                 on ? 'scale-100' : 'scale-[1.08] md:group-hover:scale-[1.12]',

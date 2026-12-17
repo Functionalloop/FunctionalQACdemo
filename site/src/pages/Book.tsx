@@ -222,17 +222,17 @@ export function Book() {
 
   return (
     <section className="min-h-screen bg-paper text-ink">
-      <div className="mx-auto max-w-[1320px] px-5 pb-16 pt-10 md:px-8 md:pt-14">
+      <div className="mx-auto max-w-[1320px] px-5 pb-16 pt-8 md:px-8 md:pt-14">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_350px] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_380px]">
           <div className="min-w-0">
             <h1 className="h-section">
               Book a free pickup. <span className="text-ink/35">About two minutes.</span>
             </h1>
 
-            <ol className="mt-9 grid grid-cols-4 gap-2">
+            <ol className="mt-7 grid grid-cols-4 gap-2 md:mt-9">
               {STEP_TITLES.map((t, i) => (
                 <li key={t}>
-                  <button type="button" disabled={i > step} onClick={() => i < step && go(i)} className="w-full text-left disabled:cursor-default">
+                  <button type="button" disabled={i > step} onClick={() => i < step && go(i)} className="w-full py-2 text-left disabled:cursor-default">
                     <span className="block h-1 overflow-hidden bg-ink/10">
                       <motion.span className={cn('block h-full', i < step ? 'bg-ink' : 'bg-amber')} initial={false} animate={{ width: i <= step ? '100%' : '0%' }} transition={{ duration: 0.4 }} />
                     </span>
@@ -253,7 +253,7 @@ export function Book() {
               }}
               className="mt-8"
             >
-              <div className="card-paper p-6 md:p-9">
+              <div className="card-paper p-5 sm:p-6 md:p-9">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div key={step} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.25 }} className="space-y-9">
                     {step === 0 && (
@@ -530,7 +530,7 @@ export function Book() {
                 </AnimatePresence>
               </div>
 
-              <div className="sticky bottom-0 z-10 -mx-5 mt-6 flex items-center justify-between gap-3 border-t border-ink/10 bg-paper/95 px-5 py-3 backdrop-blur md:static md:mx-0 md:border-0 md:bg-transparent md:px-0 md:py-0">
+              <div className="sticky bottom-0 z-10 -mx-5 mt-6 flex items-center justify-between gap-3 border-t border-ink/10 bg-paper/[0.97] px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 md:static md:pb-0 md:pt-0 md:mx-0 md:border-0 md:bg-transparent md:px-0 md:py-0">
                 {step > 0 ? (
                   <button type="button" onClick={() => go(step - 1)} className="btn btn-line-ink">
                     Back

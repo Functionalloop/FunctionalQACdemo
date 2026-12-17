@@ -1,5 +1,5 @@
 import { Menu, Phone } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useSearchParams } from 'react-router-dom';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { SERVICES } from '../data/content';
@@ -53,8 +53,8 @@ export function Nav() {
   useEffect(() => setOpen(false), [loc.pathname, loc.hash]);
 
   return (
-    <header className="dark sticky top-0 z-50 border-b border-white/[0.08] bg-ink/90 backdrop-blur-xl">
-      <div className="wrap flex h-[72px] items-center gap-6">
+    <header className="dark sticky top-0 z-50 border-b border-white/[0.08] bg-ink/[0.97] md:bg-ink/90 md:backdrop-blur-xl">
+      <div className="wrap flex h-16 items-center gap-6 md:h-[72px]">
         <Link to="/" aria-label="QMC Any Car Service, home" className="shrink-0">
           <Wordmark size="sm" />
         </Link>
@@ -75,21 +75,21 @@ export function Nav() {
           </Link>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <button type="button" className="grid h-10 w-10 place-items-center rounded-md border border-white/15 text-white lg:hidden" aria-label="Open menu">
+              <button type="button" className="grid h-11 w-11 place-items-center rounded-md border border-white/15 text-white lg:hidden" aria-label="Open menu">
                 <Menu size={18} />
               </button>
             </SheetTrigger>
             <SheetContent side="right" className="dark w-[86vw] border-white/10 bg-ink p-0 text-white sm:max-w-sm">
               <SheetTitle className="sr-only">Menu</SheetTitle>
-              <div className="flex h-full flex-col px-6 pb-8 pt-16">
+              <div className="flex h-full flex-col overflow-y-auto px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-16">
                 <nav className="flex flex-col" aria-label="Mobile">
                   {LINKS.map((l) => (
-                    <Link key={l.to} to={l.to} className="display border-b border-white/[0.08] py-3.5 text-[32px] text-white">
+                    <Link key={l.to} to={l.to} className="display border-b border-white/[0.08] py-3 text-[30px] text-white min-[400px]:py-3.5 min-[400px]:text-[32px]">
                       {l.label}
                     </Link>
                   ))}
                 </nav>
-                <div className="mt-auto grid gap-2.5">
+                <div className="mt-auto grid gap-2.5 pt-8">
                   <Link to="/book" className="btn btn-amber btn-lg">
                     Book free pickup
                   </Link>
@@ -109,16 +109,16 @@ export function Nav() {
 function FooterLinks({ title, links }: { title: string; links: { label: string; to?: string; href?: string }[] }) {
   return (
     <div>
-      <div className="mb-4 text-[13px] font-medium text-white/40">{title}</div>
-      <ul className="space-y-2.5">
+      <div className="mb-2.5 text-[13px] font-medium text-white/40 md:mb-3">{title}</div>
+      <ul className="space-y-0.5 md:space-y-1">
         {links.map((l) => (
           <li key={l.label}>
             {l.to ? (
-              <Link to={l.to} className="text-[15px] text-white/75 transition hover:text-white">
+              <Link to={l.to} className="block py-1.5 text-[15px] text-white/75 transition hover:text-white">
                 {l.label}
               </Link>
             ) : (
-              <a href={l.href} target={l.href?.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="text-[15px] text-white/75 transition hover:text-white">
+              <a href={l.href} target={l.href?.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="block py-1.5 text-[15px] text-white/75 transition hover:text-white">
                 {l.label}
               </a>
             )}
@@ -131,10 +131,10 @@ function FooterLinks({ title, links }: { title: string; links: { label: string; 
 
 export function Footer() {
   return (
-    <footer className="dark relative overflow-hidden border-t border-white/[0.07] bg-ink pt-20">
+    <footer className="dark relative overflow-hidden border-t border-white/[0.07] bg-ink pt-14 md:pt-20">
       <div className="wrap">
-        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
-          <div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
+          <div className="col-span-2 lg:col-span-1">
             <Wordmark size="md" />
             <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-white/55">
               Multi-brand servicing, running repairs and body-shop jobs for all passenger cars, in Verna Industrial Estate, Goa.
@@ -158,25 +158,25 @@ export function Footer() {
               { label: 'Questions', to: '/#faq' },
             ]}
           />
-          <div>
-            <div className="mb-4 text-[13px] font-medium text-white/40">Visit</div>
+          <div className="col-span-2 lg:col-span-1">
+            <div className="mb-2.5 text-[13px] font-medium text-white/40 md:mb-4">Visit</div>
             <address className="space-y-1 text-[15px] not-italic leading-relaxed text-white/75">
               {SITE.addressLines.map((l) => (
                 <div key={l}>{l}</div>
               ))}
             </address>
             <div className="mt-3 text-[15px] text-white/75">{SITE.hours}</div>
-            <a href={SITE.directionsUrl} target="_blank" rel="noreferrer" className="mt-4 inline-block text-[14px] font-semibold text-amber underline-offset-4 hover:underline">
+            <a href={SITE.directionsUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block py-2 text-[14px] font-semibold text-amber underline-offset-4 hover:underline">
               Get directions
             </a>
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 border-t border-white/10 pt-6 text-[12.5px] text-white/45 md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 md:mt-16 text-[12.5px] text-white/45 md:flex-row md:items-center md:justify-between">
           <span>© {new Date().getFullYear()} QMC Any Car Service · Verna, Goa</span>
           <span className="flex flex-wrap gap-x-5 gap-y-2">
             <span>Concept redesign by Functional Enterprises · not the live QMC site</span>
-            <Link to="/credits" className="hover:text-white">
+            <Link to="/credits" className="-my-2 py-2 hover:text-white">
               Image credits
             </Link>
           </span>
@@ -197,17 +197,17 @@ export function MobileBar() {
   const { pathname } = useLocation();
   if (pathname.startsWith('/book')) return null;
   return (
-    <div className="dark fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-ink/95 px-3 pb-[max(10px,env(safe-area-inset-bottom))] pt-2.5 backdrop-blur md:hidden">
+    <div className="dark fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-ink/[0.97] px-3 pb-[max(10px,env(safe-area-inset-bottom))] pt-2.5 md:hidden">
       <div className="grid grid-cols-[1fr_1.25fr_1.5fr] gap-2">
-        <a href={telHref} className="btn btn-line btn-sm px-2">
+        <a href={telHref} className="btn btn-line btn-sm h-11 px-2">
           <Phone size={15} />
           Call
         </a>
-        <a href={waHref('Hi QMC, I need help with my car.')} target="_blank" rel="noreferrer" className="btn btn-line btn-sm px-2">
+        <a href={waHref('Hi QMC, I need help with my car.')} target="_blank" rel="noreferrer" className="btn btn-line btn-sm h-11 px-2">
           <WhatsAppIcon size={15} className="text-wa" />
           WhatsApp
         </a>
-        <Link to="/book" className="btn btn-amber btn-sm px-2">
+        <Link to="/book" className="btn btn-amber btn-sm h-11 px-2">
           Book pickup
         </Link>
       </div>
@@ -231,7 +231,10 @@ export function SiteLayout() {
       <ScrollManager />
       <Nav />
       <main>
-        <Outlet />
+        {/* A page loading for the first time keeps the screen height, so the footer doesn't jump up. */}
+        <Suspense fallback={<div className="min-h-svh" />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
       <MobileBar />

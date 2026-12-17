@@ -132,7 +132,8 @@ export function WaChat({ messages, typing, pressed, onButton, className }: WaCha
                         <span className="whitespace-pre-line break-words">
                           <RichText text={m.text} />
                         </span>
-                        <span className="inline-block w-[58px]" />
+                        {/* room for the timestamp (and the double tick on sent messages) */}
+                        <span className={cn('inline-block', mine ? 'w-[80px]' : 'w-[60px]')} />
                         <span className="absolute bottom-[5px] right-2 flex items-center gap-[3px] text-[10.5px] text-[#667781]">
                           {timeLabel(m.at)}
                           {mine && <CheckCheck size={15} className="text-[#53bdeb]" />}

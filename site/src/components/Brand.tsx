@@ -5,7 +5,7 @@ export function Monogram({ size = 40, className }: { size?: number; className?: 
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" className={className} aria-hidden="true">
       <circle cx="24" cy="24" r="24" fill="#F2A900" />
-      <circle cx="23" cy="22.5" r="10.5" fill="none" stroke="#0E0D0B" strokeWidth="5.5" />
+      <circle cx="23" cy="22.5" r="10.5" fill="none" stroke="#0A0A0A" strokeWidth="5.5" />
       <path d="M27.5 27 L37 36.5" stroke="#F2A900" strokeWidth="10" />
       <path d="M27.5 27 L37 36.5" stroke="#C8161D" strokeWidth="5.2" strokeLinecap="square" />
     </svg>
